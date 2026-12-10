@@ -1,0 +1,6 @@
+require("options")
+require("treesitter-textobjects")
+require("lsp")
+require("keymaps")
+require("wrap")
+require("filetypes")
