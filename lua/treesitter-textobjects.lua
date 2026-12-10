@@ -1,21 +1,40 @@
 local M = {}
 
 function M.select(target_capture)
-    local parser = vim.treesitter.get_parser(0, "c")
+    local parser = vim.treesitter.get_parser(0, nil, {
+        error = false,
+    })
+
+    if not parser then
+        return
+    end
+
+    local lang = parser:lang()
     local tree = parser:parse()[1]
     local root = tree:root()
 
-    local query = vim.treesitter.query.get("c", "textobjects")
+    local query = vim.treesitter.query.get(lang, "textobjects")
 
+    if not query then
+        return
+    end 
+    
     local cursor = vim.api.nvim_win_get_cursor(0)
     local cursor_row = cursor[1] - 1
     local cursor_col = cursor[2]
 
-    for id, node in query:iter_captures(root, 0) do
+    for id, node, metadata in query:iter_captures(root, 0) do
         local capture = query.captures[id]
 
         if capture == target_capture then
-            local sr, sc, er, ec = node:range()
+            local range = vim.treesitter.get_range(
+                node,
+                0,
+                metadata[id]
+            )
+
+            local sr, sc = range[1], range[2]
+            local er, ec = range[4], range[5]
 
             local after_start =
                 cursor_row > sr or
@@ -26,21 +45,6 @@ function M.select(target_capture)
                 (cursor_row == er and cursor_col < ec)
 
             if after_start and before_end then
-
-                if target_capture == "function.inner" then
-                    if sr == er then
-                        sc = sc + 1
-                        ec = ec - 1
-                    else
-                        sr = sr + 1
-                        sc = 0
-
-                        er = er - 1
-                        local line =
-                            vim.api.nvim_buf_get_lines(0, er, er + 1, false)[1]
-                        ec = #line
-                    end
-                end
 
                 vim.api.nvim_buf_set_mark(0, "<", sr + 1, sc, {})
                 vim.api.nvim_buf_set_mark(0, ">", er + 1, ec - 1, {})
