@@ -30,5 +30,6 @@ vim.lsp.enable({
     "vtsls",
     "dart",
     "ruff",
-    "ty"
+    "ty",
+    "gdscript"
 })
