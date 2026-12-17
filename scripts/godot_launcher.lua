@@ -31,7 +31,11 @@ local function launch_neovim(file)
             "cmd.exe", "/c",
             "wt.exe",
             "-d", project_path,
-            "nvim", "--listen", ADDRESS, file
+            "powershell.exe",
+            "-NoLogo",
+            "-NoExit",
+            "-Command",
+            "nvim --listen " .. ADDRESS .. " '" .. file .. "'"
         }
     elseif vim.fn.has("linux") == 1 then
         cmd = {
@@ -127,5 +131,5 @@ else
         open_file(file)
     else
         error("Timed out waiting for Neovim")
-    end 
+    end
 end

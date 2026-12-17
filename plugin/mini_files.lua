@@ -11,6 +11,6 @@ require("mini.files").setup({
     }
 })
 
-vim.keymap.set("n", "<leader>e", function()
+vim.keymap.set("n", "<leader>mf", function()
     MiniFiles.open(vim.api.nvim_buf_get_name(0))
 end, { desc = "Open file explorer" })

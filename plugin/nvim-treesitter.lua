@@ -3,11 +3,11 @@ vim.pack.add({
 })
 
 -- Install the language parsers you need
-require("nvim-treesitter").install({ "c", "lua", "javascript", "dart" })
+require("nvim-treesitter").install({ "c", "lua", "javascript", "dart", "gdscript" })
 
 -- Start treesitter when the filetype is detected
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "c", "javascript", "dart" },
+    pattern = { "c", "javascript", "dart", "gdscript" },
     callback = function()
         vim.treesitter.start()
     end,
