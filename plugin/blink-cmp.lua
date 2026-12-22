@@ -4,6 +4,11 @@ vim.pack.add({
 })
 
 require("blink.cmp").setup({
+    enabled = function()
+        return vim.bo.filetype ~= "minifiles"
+            and vim.bo.buftype ~= "prompt"
+            and vim.b.completion ~= false
+    end,
     keymap = {
         preset = "super-tab",
     },
