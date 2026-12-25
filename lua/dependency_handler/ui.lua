@@ -78,6 +78,12 @@ local function apply_highlights(buf)
 
 end
 
+local function select_dependency(win, row, dependency)
+    local start_col = #"  •  " 
+
+    vim.api.nvim_win_set_cursor(win, { row, start_col })
+end
+
 function M.open()
     local width = math.floor(vim.o.columns * 0.7)
     local height = math.floor(vim.o.lines * 0.7)
@@ -92,7 +98,7 @@ function M.open()
 
     vim.bo[buf].modifiable = false
 
-    vim.api.nvim_open_win(buf, true, {
+    local win = vim.api.nvim_open_win(buf, true, {
         relative = "editor",
         width = width,
         height = height,
@@ -116,12 +122,25 @@ function M.open()
             return
         end
 
-        if dependency.executable == "ruff"
-            or dependency.executable == "ty" then
-
-            installer.install_uv_tool(dependency.executable)
+        if detector.is_installed(dependency) then
+            vim.notify(
+                dependency.name .. "is already installed",
+                vim.log.levels.INFO
+            )
+            return
         end
+
+        installer.install(dependency)
     end, { buffer = buf })
+
+    for row = 1, #lines do
+        local dependency = row_mapping[row]
+
+        if dependency then
+            select_dependency(win, row)
+            break
+        end
+    end
 end
 
 return M

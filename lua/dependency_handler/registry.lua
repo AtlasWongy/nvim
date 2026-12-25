@@ -12,6 +12,10 @@ local M = {
                 name = "tree-sitter-cli",
                 executable = "tree-sitter",
                 minimum_version = "0.26.1",
+                install_method = "package_manager",
+                packages = {
+                    pacman = "tree-sitter-cli",
+                }
             },
         },
     },
@@ -30,11 +34,13 @@ local M = {
                 name = "ruff",
                 executable = "ruff",
                 requires = { "uv" },
+                install_method = "uv",
             },
             {
                 name = "ty",
                 executable = "ty",
-                requires = { "uv" }
+                requires = { "uv" },
+                install_method = "uv",
             }
         },
     },
